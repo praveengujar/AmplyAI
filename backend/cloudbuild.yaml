@@ -1,0 +1,48 @@
+# Cloud Build configuration for AmplyAI Backend
+steps:
+  # Build the container image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build',
+      '-t', 'gcr.io/$PROJECT_ID/amplyai-backend:${SHORT_SHA}',
+      '-t', 'gcr.io/$PROJECT_ID/amplyai-backend:latest',
+      '.'
+    ]
+    dir: 'backend'
+
+  # Push the container image to Container Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/amplyai-backend:${SHORT_SHA}']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/amplyai-backend:latest']
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args: [
+      'run', 'deploy', 'amplyai-backend',
+      '--image', 'gcr.io/$PROJECT_ID/amplyai-backend:${SHORT_SHA}',
+      '--region', '${_REGION}',
+      '--platform', 'managed',
+      '--allow-unauthenticated',
+      '--memory', '2Gi',
+      '--cpu', '2',
+      '--concurrency', '100',
+      '--max-instances', '10',
+      '--set-env-vars', 'ENVIRONMENT=${_ENVIRONMENT},GCP_PROJECT_ID=$PROJECT_ID,VERTEX_AI_LOCATION=${_REGION}',
+      '--set-secrets', 'SECRET_KEY=amplyai-secret-key:latest,JWT_SECRET=amplyai-jwt-secret:latest,ENCRYPTION_KEY=amplyai-encryption-key:latest'
+    ]
+
+# Store images in Container Registry
+images:
+  - 'gcr.io/$PROJECT_ID/amplyai-backend:${SHORT_SHA}'
+  - 'gcr.io/$PROJECT_ID/amplyai-backend:latest'
+
+# Build options
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: 'E2_HIGHCPU_8'
+
+# Timeout
+timeout: '1200s'

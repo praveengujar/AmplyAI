@@ -1,0 +1,53 @@
+# LangGraph and Agent Framework
+langgraph==0.0.23
+langchain==0.0.348
+langchain-google-vertexai==0.0.3
+langsmith==0.0.71
+
+# FastAPI for agent API endpoints
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# Database and State Management
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+redis==5.0.1
+asyncpg==0.29.0
+
+# AI and ML
+google-cloud-aiplatform==1.38.0
+openai==1.3.7
+tiktoken==0.5.2
+transformers==4.36.2
+sentence-transformers==2.2.2
+
+# Computer Vision for Brand Compliance
+google-cloud-vision==3.4.5
+opencv-python==4.8.1.78
+pillow==10.1.0
+azure-cognitiveservices-vision-computervision==0.9.0
+
+# Social Media APIs
+requests==2.31.0
+httpx==0.25.2
+authlib==1.2.1
+
+# Data Processing
+pandas==2.1.4
+numpy==1.25.2
+pydantic==2.5.0
+
+# Monitoring and Observability
+structlog==23.2.0
+prometheus-client==0.19.0
+
+# Workflow Automation Integration
+n8n-python-client==0.1.0
+
+# Utilities
+python-decouple==3.8
+python-multipart==0.0.6
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1

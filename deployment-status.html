@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmplyAI Deployment Status</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #64748b;
+            font-size: 18px;
+        }
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .status-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #e2e8f0;
+        }
+        .status-card.success {
+            border-left-color: #10b981;
+        }
+        .status-card.pending {
+            border-left-color: #f59e0b;
+        }
+        .status-card.error {
+            border-left-color: #ef4444;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .card-description {
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        .status-badge.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .status-badge.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .status-badge.error {
+            background: #fecaca;
+            color: #991b1b;
+        }
+        .deployment-info {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        .info-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        .info-item {
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .info-label {
+            font-size: 12px;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .info-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1e293b;
+        }
+        .links {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .link-item {
+            display: block;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            background: #f8fafc;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .link-item:hover {
+            background: #e2e8f0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #64748b;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">AmplyAI</div>
+        <div class="subtitle">Autonomous Marketing Agent - Deployment Dashboard</div>
+    </div>
+
+    <div class="deployment-info">
+        <div class="info-title">Deployment Information</div>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Project ID</div>
+                <div class="info-value">amplyai-474909</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Environment</div>
+                <div class="info-value">Production</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Region</div>
+                <div class="info-value">us-central1</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Deployment Status</div>
+                <div class="info-value">
+                    <span class="status-badge pending">In Progress</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="status-grid">
+        <div class="status-card pending">
+            <div class="card-title">🏗️ Infrastructure</div>
+            <div class="card-description">VPC, Cloud SQL, Redis, GKE cluster setup</div>
+            <span class="status-badge pending">Deploying</span>
+        </div>
+
+        <div class="status-card pending">
+            <div class="card-title">🐳 Container Images</div>
+            <div class="card-description">Backend, Frontend, and Agents containers</div>
+            <span class="status-badge pending">Building</span>
+        </div>
+
+        <div class="status-card pending">
+            <div class="card-title">☁️ Cloud Run Services</div>
+            <div class="card-description">Stateless API and Frontend services</div>
+            <span class="status-badge pending">Pending</span>
+        </div>
+
+        <div class="status-card pending">
+            <div class="card-title">🤖 Agent Orchestration</div>
+            <div class="card-description">LangGraph multi-agent system on GKE</div>
+            <span class="status-badge pending">Pending</span>
+        </div>
+
+        <div class="status-card pending">
+            <div class="card-title">🔐 Security & Secrets</div>
+            <div class="card-description">Encryption keys and OAuth tokens</div>
+            <span class="status-badge pending">Pending</span>
+        </div>
+
+        <div class="status-card pending">
+            <div class="card-title">📊 Monitoring</div>
+            <div class="card-description">Logging, metrics, and health checks</div>
+            <span class="status-badge pending">Pending</span>
+        </div>
+    </div>
+
+    <div class="links">
+        <div class="info-title">Quick Access Links</div>
+        <a href="#" class="link-item" id="frontend-link">🌐 Frontend Application (Deploying...)</a>
+        <a href="#" class="link-item" id="backend-link">🔗 Backend API (Deploying...)</a>
+        <a href="#" class="link-item" id="docs-link">📚 API Documentation (Deploying...)</a>
+        <a href="https://console.cloud.google.com/run?project=amplyai-474909" class="link-item">☁️ Cloud Run Console</a>
+        <a href="https://console.cloud.google.com/kubernetes/list/overview?project=amplyai-474909" class="link-item">🎯 GKE Console</a>
+        <a href="https://console.cloud.google.com/logs/query?project=amplyai-474909" class="link-item">📋 Cloud Logging</a>
+    </div>
+
+    <div class="footer">
+        <p>AmplyAI Deployment Dashboard - Project: amplyai-474909</p>
+        <p>For support, refer to the DEPLOYMENT.md documentation</p>
+    </div>
+
+    <script>
+        // This would be updated by the deployment script with actual URLs
+        function updateDeploymentStatus(status) {
+            // Update status badges and links based on deployment progress
+            console.log('Deployment status:', status);
+        }
+
+        // Auto-refresh every 30 seconds during deployment
+        setInterval(() => {
+            if (window.deploymentInProgress) {
+                location.reload();
+            }
+        }, 30000);
+
+        window.deploymentInProgress = true;
+    </script>
+</body>
+</html>
